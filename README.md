@@ -76,6 +76,33 @@ python demo.py \
     --batch_size=48 --side_view --save_mesh --full_frame
 ```
 
+### Export hand parameters from captured frames
+
+`extract_ep1_hands.py` processes `data/ep1` by default and saves one `.npz`
+per detected hand. Each full result contains `t`, `R_6d`, `pose_6d`, `shape`,
+`landmarks_3d`, `landmarks_2d`, and `mesh_vertices`:
+
+```bash
+python extract_ep1_hands.py --save-crops
+```
+
+If depth comes from a separate depth camera/map, export only 2D landmarks in
+the common 224 x 224 hand crop:
+
+```bash
+python extract_ep1_hands.py --only-2d --save-crops
+```
+
+For calibrated EP1 frames, the script reads `cam0` from
+`/home/lzx/FoundationStereo/assets/ep1/calib.txt` by default. It rotates the
+HaMeR crop-camera orientation and wrist-centred MANO geometry onto the crop
+centre's real full-camera viewing ray. Use `--calib PATH` for another camera,
+or `--no-ray-correction` to reproduce the legacy crop-camera orientation.
+`--focal-length` can still override the scalar focal length used by HaMeR's
+translation conversion and renderer; otherwise the geometric mean of `fx` and
+`fy` from the calibration is used. See the generated `manifest.json` for exact
+coordinate conventions and correction metadata.
+
 ## HInt Dataset
 We have released the annotations for the HInt dataset. Please follow the instructions [here](https://github.com/ddshan/hint)
 

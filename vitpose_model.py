@@ -10,15 +10,18 @@ from mmpose.apis import inference_top_down_pose_model, init_pose_model, process_
 
 os.environ["PYOPENGL_PLATFORM"] = "egl"
 
-# project root directory
-ROOT_DIR = "./"
-VIT_DIR = os.path.join(ROOT_DIR, "third-party/ViTPose")
+# Resolve model resources relative to this file instead of the process working
+# directory.  The old ``./`` value only worked when callers happened to launch
+# from the HaMeR repository root (for example ``cd ~/hamer && python demo.py``).
+ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
+VIT_DIR = os.path.join(ROOT_DIR, "third-party", "ViTPose")
 
 class ViTPoseModel(object):
     MODEL_DICT = {
         'ViTPose+-G (multi-task train, COCO)': {
             'config': f'{VIT_DIR}/configs/wholebody/2d_kpt_sview_rgb_img/topdown_heatmap/coco-wholebody/ViTPose_huge_wholebody_256x192.py',
-            'model': f'{ROOT_DIR}/_DATA/vitpose_ckpts/vitpose+_huge/wholebody.pth',
+            'model': os.path.join(ROOT_DIR, '_DATA', 'vitpose_ckpts',
+                                  'vitpose+_huge', 'wholebody.pth'),
         },
     }
 
